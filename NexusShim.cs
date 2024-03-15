@@ -1,4 +1,4 @@
-﻿using Blish_HUD;
+﻿using Blish_HUD.Controls;
 using Blish_HUD.Graphics.UI;
 using Blish_HUD.Modules;
 using Microsoft.Xna.Framework;
@@ -21,13 +21,9 @@ namespace NexusShim {
         public NexusShim([Import("ModuleParameters")] ModuleParameters moduleParameters) : base(moduleParameters) { /* NOOP */ }
 
         private NexusIntegration _nexus;
-        private LeftOffsetTrick _lot;
+        private uint _iconCount = 0;
 
         protected override async Task LoadAsync() {
-            _lot = new LeftOffsetTrick() {
-                Parent = GameService.Graphics.SpriteScreen
-            };
-
             _nexus = new NexusIntegration();
         }
 
@@ -48,15 +44,19 @@ namespace NexusShim {
                 _nexus.TryOpen();
                 _lastUpdate = tm;
             }
+
+            // the icons measure 39x39 when UI size is set to Largest making them
+            // approximately 35.3 when UI size is set to Large.
+            CornerIcon.LeftOffset = (int)(35.3 * (_iconCount + 1)) + 2;
         }
 
         private void UpdateCornerIcons() {
             if (_nexus.IconMode == IconMode.Extend) {
-                _lot.IconCount = _nexus.IconVertical 
+                _iconCount = _nexus.IconVertical 
                     ? 1 
                     : _nexus.IconQuantity;
             } else {
-                _lot.IconCount = 0;
+                _iconCount = 0;
             }
         }
 
@@ -65,7 +65,6 @@ namespace NexusShim {
         }
 
         protected override void Unload() {
-            _lot?.Dispose();
             _nexus?.Unload();
         }
     }

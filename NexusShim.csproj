@@ -192,7 +192,6 @@
     <Reference Include="System.Xml.ReaderWriter" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="LeftOffsetTrick.cs" />
     <Compile Include="NexusShim.cs" />
     <Compile Include="Nexus\IconMode.cs" />
     <Compile Include="Nexus\NexusLinkData.cs" />
