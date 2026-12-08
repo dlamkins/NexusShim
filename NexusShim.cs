@@ -45,9 +45,7 @@ namespace NexusShim {
                 _lastUpdate = tm;
             }
 
-            // the icons measure 39x39 when UI size is set to Largest making them
-            // approximately 35.3 when UI size is set to Large.
-            CornerIcon.LeftOffset = (int)(35.3 * (_iconCount + 1)) + 2;
+            CornerIcon.LeftOffset = (int)(33 * (_iconCount + 2));
         }
 
         private void UpdateCornerIcons() {
