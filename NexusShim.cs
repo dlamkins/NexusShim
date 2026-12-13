@@ -22,7 +22,6 @@ namespace NexusShim {
 
         private NexusIntegration _nexus;
         private uint _iconCount = 0;
-        private int _originalLeftOffset;
 
         protected override async Task LoadAsync() {
             _nexus = new NexusIntegration();
@@ -30,8 +29,6 @@ namespace NexusShim {
 
         protected override void OnModuleLoaded(EventArgs e) {
             base.OnModuleLoaded(e);
-
-            _originalLeftOffset = CornerIcon.LeftOffset;
 
             _nexus.TryOpen();
         }
@@ -42,12 +39,13 @@ namespace NexusShim {
             if (_nexus.Active && tm - _lastUpdate > UPDATE_INTERVAL) {
                 _nexus.Update();
                 UpdateCornerIcons();
-                CornerIcon.LeftOffset = (int)(33 * (_iconCount + 2));
                 _lastUpdate = tm;
             } else if (!_nexus.Active && tm - _lastUpdate > NEXUS_INTERVAL) {
                 _nexus.TryOpen();
                 _lastUpdate = tm;
             }
+
+            CornerIcon.LeftOffset = (int)(33 * (_iconCount + 2));
         }
 
         private void UpdateCornerIcons() {
@@ -66,8 +64,6 @@ namespace NexusShim {
 
         protected override void Unload() {
             _nexus?.Unload();
-
-            CornerIcon.LeftOffset = _originalLeftOffset;
         }
     }
 }
