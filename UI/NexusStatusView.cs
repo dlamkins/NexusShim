@@ -9,7 +9,7 @@ namespace NexusShim.UI {
         private NexusIntegration _nexus;
         private Timer _updateTimer;
 
-        private Label _statusLable;
+        private Label _statusLabel;
 
         public NexusStatusView(NexusIntegration nexus) {
             _nexus = nexus;
@@ -21,15 +21,15 @@ namespace NexusShim.UI {
         }
 
         private void UpdateTimer_Elapsed(object sender, ElapsedEventArgs e) {
-            if (_statusLable == null || _nexus == null) {
+            if (_statusLabel == null || _nexus == null) {
                 return;
             }
 
-            _statusLable.Text = _nexus.Active ? "Connected to Nexus." : "Not connected to Nexus.";
+            _statusLabel.Text = _nexus.Active ? "Connected to Nexus." : "Not connected to Nexus.";
         }
 
         protected override void Build(Container buildPanel) {
-            _statusLable = new Label() {
+            _statusLabel = new Label() {
                 Text = "Loading...",
                 Width = buildPanel.Width,
                 Height = buildPanel.Height,

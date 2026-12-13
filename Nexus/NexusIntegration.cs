@@ -23,6 +23,9 @@ namespace NexusShim.Nexus {
         public bool IconVertical => this.Active ? _rawMem.IsVerticalLayout : false;
 
         public void TryOpen() {
+            // Cleanup
+            Close();
+
             try {
                 if (GameService.GameIntegration.Gw2Instance.Gw2Process == null) {
                     // Game isn't running yet.
@@ -35,12 +38,13 @@ namespace NexusShim.Nexus {
                 _accessor = _file.CreateViewAccessor(0, 49, MemoryMappedFileAccess.Read);
 
                 this.Active = true;
-                Logger.Info($"Successfully read Nexus' shared memory ({_nexusLinkName}).");
+                Logger.Info($"Opened Nexus' shared memory ({_nexusLinkName}).");
             } catch (FileNotFoundException) {
                 // Nexus isn't running
-                this.Active = false;
-            } catch (Exception) {
-                this.Active = false;
+                Close();
+            } catch (Exception ex) {
+                Logger.Debug(ex, "Failed to open Nexus' shared memory ({0}).", _nexusLinkName);
+                Close();
             }
         }
 
@@ -50,16 +54,29 @@ namespace NexusShim.Nexus {
             }
 
             try {
-                _accessor.Read(40, out _rawMem);
+                _rawMem = new NexusLinkData {
+                    AmountIcons      = _accessor.ReadUInt32(40),
+                    Mode             = _accessor.ReadUInt32(44),
+                    IsVerticalLayout = _accessor.ReadBoolean(48)
+                };
             } catch (Exception ex) {
                 Logger.Warn(ex, $"Failed read Nexus memory ({_nexusLinkName}).");
-                this.Active = false;
+                Close();
             }
         }
 
-        public void Unload() {
+        private void Close() {
+            this.Active = false;
+
             _accessor?.Dispose();
+            _accessor = null;
+
             _file?.Dispose();
+            _file = null;
+        }
+
+        public void Unload() {
+            Close();
         }
 
     }
