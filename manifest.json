@@ -1,6 +1,6 @@
 {
   "name": "Nexus Shim",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "namespace": "fs.nexusshim",
   "package": "NexusShim.dll",
   "manifest_version": 1,
